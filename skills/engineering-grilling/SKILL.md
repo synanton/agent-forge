@@ -37,13 +37,14 @@ Require an alignment record for non-trivial work that changes domain meaning, co
 
 1. Restate the requested outcome in concrete, observable terms.
 2. Inspect relevant repository context before asking questions.
-3. Separate known facts, assumptions, hypotheses, proposed decisions, accepted decisions, and open questions.
-4. Identify affected users, workflows, data, contracts, components, owners, and failure modes.
-5. Explore edge cases, backwards compatibility, permissions, operational impact, and rollback.
-6. Ask the highest-value unanswered questions. Ask one at a time when the answer materially changes the design or safety.
-7. Record the human-confirmed decisions and unresolved questions with evidence of how alignment was reached.
-8. For non-trivial aligned scope, create or update `.agent-forge/state/alignment/<scope-id>.yaml` using [the alignment record contract](../../docs/alignment-record.md). If the Agent Forge validator is available, run `python3 scripts/validate-alignment-record.py <record-path>` from the Agent Forge repository to check structure and scope hash (the check does not prove authorship or human confirmation).
-9. Report the scope hash, decisions, open questions, and any assumptions that remain unapproved.
+3. Before scoping changes to generated reports, manifests, coverage artifacts, or other digest-bearing files, run a read-only check for references to their paths and current SHA-256 digests in configs, docs, tests, schemas, and artifact metadata (for example `python3 scripts/find-artifact-pins.py --repo-root . <paths>` when available). If pinned references exist, record them as material scope/immutability decisions—affected referencing files, whether to update pins explicitly, build a versioned successor, or abort—and require human direction before specification or implementation. Never modify pins, generated artifacts, or historical evidence during this check.
+4. Separate known facts, assumptions, hypotheses, proposed decisions, accepted decisions, and open questions.
+5. Identify affected users, workflows, data, contracts, components, owners, and failure modes.
+6. Explore edge cases, backwards compatibility, permissions, operational impact, and rollback.
+7. Ask the highest-value unanswered questions. Ask one at a time when the answer materially changes the design or safety.
+8. Record the human-confirmed decisions and unresolved questions with evidence of how alignment was reached.
+9. For non-trivial aligned scope, create or update `.agent-forge/state/alignment/<scope-id>.yaml` using [the alignment record contract](../../docs/alignment-record.md). If the Agent Forge validator is available, run `python3 scripts/validate-alignment-record.py <record-path>` from the Agent Forge repository to check structure and scope hash (the check does not prove authorship or human confirmation).
+10. Report the scope hash, decisions, open questions, and any assumptions that remain unapproved.
 
 ## Alignment record integrity and lifecycle
 
@@ -65,6 +66,7 @@ A concise problem brief containing:
 - Proposed decisions awaiting approval.
 - Open questions and their impact.
 - Risks, owners, and acceptance signals.
+- Pinned-artifact references and scope/immutability implications discovered during inspection.
 - Alignment record path and scope hash, when created or reused.
 
 ## Boundaries

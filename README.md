@@ -105,7 +105,7 @@ python3 scripts/install-opencode-skills.py --target /path/to/repository
 python3 scripts/verify-opencode-adapter.py
 ```
 
-Alignment records can be checked with `python3 scripts/validate-alignment-record.py <record.yaml>` (see [Alignment record contract](docs/alignment-record.md)). Follow the current documentation for each runtime; see [OpenCode adapter](adapters/opencode/README.md) for verified behavior and limitations.
+Alignment records can be checked with `python3 scripts/validate-alignment-record.py <record.yaml>` (see [Alignment record contract](docs/alignment-record.md)). Changes to generated or digest-bearing artifacts can be pre-scoped with the read-only `python3 scripts/find-artifact-pins.py --repo-root . <paths>` check before alignment/specification. Follow the current documentation for each runtime; see [OpenCode adapter](adapters/opencode/README.md) for verified behavior and limitations.
 
 See:
 - [Skill authoring guide](docs/skill-authoring.md)

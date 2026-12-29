@@ -43,6 +43,29 @@ class RepositoryIntegrityTests(unittest.TestCase):
         self.assertIn("full chain", small_text)
         self.assertIn("domain modeling", domain_text)
 
+    def test_hash_pinned_generated_artifact_case_and_guidance_exist(self):
+        case = (
+            ROOT
+            / "evaluations"
+            / "cases"
+            / "hash-pinned-generated-artifact-scoping.md"
+        )
+        self.assertTrue(case.is_file())
+        text = case.read_text(encoding="utf-8")
+        for heading in (
+            "## Task",
+            "## Context fixture",
+            "## Expected outcome",
+            "## Failure conditions",
+            "## Evidence",
+        ):
+            self.assertIn(heading, text)
+        self.assertIn("before candidate selection", text.replace("before candidate approval", "before candidate selection"))
+        for skill in ("engineering-grilling", "to-spec"):
+            content = (ROOT / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
+            self.assertIn("find-artifact-pins.py", content)
+            self.assertIn("SHA-256", content)
+
 
 if __name__ == "__main__":
     unittest.main()
