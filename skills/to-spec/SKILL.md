@@ -28,7 +28,7 @@ Turn an agreed problem into a specification that an engineer or agent can implem
 Before specifying non-trivial or materially ambiguous work:
 
 1. Locate the current task's alignment record under `.agent-forge/state/alignment/`.
-2. Recompute its canonical scope hash from the current task scope using [the alignment record contract](../../docs/alignment-record.md).
+2. Recompute its canonical scope hash from the current task scope using [the alignment record contract](../../docs/alignment-record.md). When available, `scripts/validate-alignment-record.py <record-path> --scope <current-scope>` can independently check structure, hash, and scope consistency.
 3. Reuse it only if status is complete, the hash matches, it has credible grilling-derived evidence, and no material decision has been overturned.
 4. If missing, untrusted, invalidated, stale in context, or mismatched, stop and request `engineering-grilling`.
 5. Carry every open question forward. Do not invent answers in order to make the specification appear complete.

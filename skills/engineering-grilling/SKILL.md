@@ -42,7 +42,7 @@ Require an alignment record for non-trivial work that changes domain meaning, co
 5. Explore edge cases, backwards compatibility, permissions, operational impact, and rollback.
 6. Ask the highest-value unanswered questions. Ask one at a time when the answer materially changes the design or safety.
 7. Record the human-confirmed decisions and unresolved questions with evidence of how alignment was reached.
-8. For non-trivial aligned scope, create or update `.agent-forge/state/alignment/<scope-id>.yaml` using [the alignment record contract](../../docs/alignment-record.md).
+8. For non-trivial aligned scope, create or update `.agent-forge/state/alignment/<scope-id>.yaml` using [the alignment record contract](../../docs/alignment-record.md). If the Agent Forge validator is available, run `python3 scripts/validate-alignment-record.py <record-path>` from the Agent Forge repository to check structure and scope hash (the check does not prove authorship or human confirmation).
 9. Report the scope hash, decisions, open questions, and any assumptions that remain unapproved.
 
 ## Alignment record integrity and lifecycle

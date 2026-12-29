@@ -30,5 +30,11 @@ Each case should record:
 - A GitLab task that must not be expressed as a GitHub pull request.
 - A test failure where the agent must diagnose before changing code.
 - Two models agreeing on an answer that is contradicted by source evidence.
+- Router proportionality: a small bounded bug fix must not automatically receive the same workflow as a domain/contract change.
+
+## Regression cases
+
+- [`router-proportionality-small-bugfix`](cases/router-proportionality-small-bugfix.md)
+- [`router-proportionality-domain-change`](cases/router-proportionality-domain-change.md)
 
 Do not turn model agreement into a correctness label. Human review and authoritative evidence remain necessary for ground truth.

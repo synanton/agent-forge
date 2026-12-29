@@ -64,11 +64,11 @@ Compatibility is validated incrementally. A row in this table is a target, not a
 
 Agent Forge teaches agents to respect component ownership; it does not redefine it.
 
-- **Ontony** owns ontology, domain meaning, and feedback qualification.
-- **GraphLab** owns knowledge-graph and retrieval capabilities.
+- **Ontony** owns ontology, domain meaning, and feedback qualification. During its current research phase, Ontony ADR-001 (`docs/decisions/ADR-001-REPOSITORY-BOUNDARY.md` in Ontony) also assigns it corpus/task experiment manifests, teacher-generated and reviewed datasets, model training and artifact metadata, inference/evaluation harnesses, evidence-bearing extraction output contracts, and optional export adapters.
+- **GraphLab** owns knowledge-graph, retrieval, ontology-projection, and graph-lifecycle capabilities, including canonical document/chunk storage and dataset/run orchestration at the shared evidence boundary where its current contracts specify.
 - **Platform** owns integration, orchestration, and security boundaries.
-- **GPU Runtime** owns model serving.
-- **Model Lab** owns dataset building, evaluation, training, and model delivery.
+- **GPU Runtime** owns model serving and runtime infrastructure; do not conflate serving with dataset building, training, or governance.
+- **Model Lab** owns dataset building, evaluation, training, and model delivery where established by its own project documentation. Do not assume Model Lab owns those responsibilities for Ontony; Ontony ADR-001 assigns them to Ontony for the current research phase.
 
 When a task crosses these boundaries, the agent should identify affected owners, contracts, and repositories before proposing implementation. The relevant project repository remains the source of truth for its implementation and decisions.
 
@@ -96,7 +96,16 @@ Project-specific glossaries, ADRs, contracts, and code documentation should not 
 
 A skill is a folder containing a `SKILL.md` file. Runtime-specific installation may differ; keep the skill body portable and place environment-specific instructions in `adapters/`.
 
-For local experimentation, copy or link the required skill folder into a runtime-supported skills directory. OpenCode supports repository-level skill discovery through `.agents/skills/` and `.opencode/skills/`. Follow the current documentation for each runtime.
+For local experimentation, copy or link the required skill folder into a runtime-supported skills directory. OpenCode supports repository-level skill discovery through `.opencode/skills/` (preferred) and `.agents/skills/` compatibility paths.
+
+For OpenCode, use the repository installer and clean-environment verifier:
+
+```bash
+python3 scripts/install-opencode-skills.py --target /path/to/repository
+python3 scripts/verify-opencode-adapter.py
+```
+
+Alignment records can be checked with `python3 scripts/validate-alignment-record.py <record.yaml>` (see [Alignment record contract](docs/alignment-record.md)). Follow the current documentation for each runtime; see [OpenCode adapter](adapters/opencode/README.md) for verified behavior and limitations.
 
 See:
 - [Skill authoring guide](docs/skill-authoring.md)

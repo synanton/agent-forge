@@ -127,6 +127,38 @@ sha256:de3a6dd710cf545d58a4cdb125d1fc74fa1c850ee628196759b2b935e968b005
 
 A downstream skill recomputes this digest from the current task scope. A mismatch means the record does not describe the current scope.
 
+
+## Validator
+
+An independently executable validator lives at `scripts/validate-alignment-record.py`.
+It uses only the Python standard library and supports the strict YAML subset used by
+this contract (or JSON input).
+
+```bash
+python3 scripts/validate-alignment-record.py <record.yaml>
+python3 scripts/validate-alignment-record.py <record.yaml> --scope <current-scope.yaml> --json
+```
+
+Options:
+- `--scope <path>`: compare the record hash against a current scope file containing the
+  five canonical scope fields (or a record-shaped object with a `scope` mapping).
+- `--allow-invalidated`: validate structure/hash of an invalidated record without requiring
+  reuse; such a record still reports `reusable: false`.
+- `--allow-trivial`: allow empty `decisions_recorded` and `open_questions` for a genuinely
+  trivial scope; evidence is still required.
+- `--json`: emit a machine-readable report.
+
+Exit code is `0` only when the record is structurally valid, hash-consistent, scope-consistent
+when `--scope` is supplied, and reusable (`status: complete`, unless `--allow-invalidated`).
+Malformed YAML, missing/invalid fields, duplicate IDs, invalid timestamps, invalidated records
+by default, non-trivial records with no decisions/questions/evidence, and hash/scope mismatches
+fail with a nonzero exit code.
+
+The validator checks contract consistency. It does not prove human confirmation or record
+authorship; those remain workflow trust conventions. Run its tests with
+`python3 -m unittest discover -s tests -p "test_alignment_record.py" -v` (or the
+repository-wide `python3 -m unittest discover -s tests -v`).
+
 ## Workflow trust convention (not a security guarantee)
 
 - `engineering-grilling` is the only designated workflow writer.

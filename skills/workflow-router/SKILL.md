@@ -32,6 +32,16 @@ Route a task to the smallest useful set of Agent Forge skills. This is a discove
 6. State the rationale, required inputs, expected outputs, dependencies, and stop condition for each recommended step.
 7. If no skill adds value, say **No Agent Forge workflow is needed** and explain briefly.
 
+## Proportionality
+
+Match the workload to the task's actual triggers, ambiguity, and decision risk; do not copy a generic end-to-end chain onto a bounded change.
+
+- Prefer one skill when one skill's metadata fully matches and its preconditions are already satisfied.
+- Do not select `domain-modeling` unless the task actually changes domain concepts, terminology, rules, invariants, relationships, events, or contract meaning.
+- Do not select `to-tickets` for a single small vertical slice that can be implemented and reviewed as one change, unless decomposition or tracker publication is requested.
+- Do not include architecture/ownership skills for a single-repository change with no cross-component boundary.
+- In the output, state the concrete trigger for each selected skill and why relevant unselected skills are excluded (or mark them optional rather than required).
+
 ## Stop conditions and examples
 
 - A documentation typo, formatting-only correction, or straightforward revert with no new decision generally needs no Agent Forge workflow; follow the repository-native procedure.
