@@ -1,6 +1,6 @@
 # Skills
 
-Portable skill definitions live in one directory per skill. Each directory must contain a `SKILL.md` with YAML frontmatter.
+Portable skill definitions live in one directory per skill. Each directory must contain a `SKILL.md` with YAML frontmatter. Optional `workflow` metadata describes triggers, preconditions, outputs, and failure modes for workflow discovery.
 
 ## Initial MVP
 
@@ -12,5 +12,6 @@ Portable skill definitions live in one directory per skill. Each directory must 
 - [to-tickets](to-tickets/SKILL.md)
 - [tdd](tdd/SKILL.md)
 - [code-review](code-review/SKILL.md)
+- [workflow-router](workflow-router/SKILL.md)
 
 The initial skill files are starter definitions. Validate and refine them through real repository pilots before declaring them stable.

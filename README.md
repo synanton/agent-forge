@@ -10,7 +10,7 @@ The project is designed to work across agent runtimes—including OpenCode, Deep
 
 ## What Agent Forge contains
 
-- **Skills:** focused, composable `SKILL.md` workflows with explicit triggers, inputs, steps, outputs, and safety boundaries.
+- **Skills:** focused, composable `SKILL.md` workflow contracts with explicit triggers, preconditions, gates, outputs, and failure behavior.
 - **Synanton engineering context:** shared architecture principles, ownership boundaries, terminology guidance, and engineering standards.
 - **Adapters:** installation and tool-integration guidance for supported agent runtimes and repository platforms.
 - **Evaluations:** repeatable cases that test whether a skill improves the quality of engineering outcomes.
@@ -23,13 +23,14 @@ The first milestone establishes a small, useful core:
 | Skill | Purpose |
 |---|---|
 | `engineering-setup` | Inspect a repository and identify its conventions before changing it |
-| `engineering-grilling` | Surface ambiguity, assumptions, risks, and unanswered questions |
+| `engineering-grilling` | Surface ambiguity, assumptions, risks, and unanswered questions; establish alignment when required |
 | `domain-modeling` | Clarify domain concepts, terminology, invariants, and decisions |
 | `synanton-architecture` | Apply Synanton ownership boundaries to cross-project changes |
 | `to-spec` | Turn an agreed problem into a testable implementation specification |
-| `to-tickets` | Break a specification into dependency-aware, reviewable work |
-| `tdd` | Implement changes through focused failing and passing tests |
-| `code-review` | Review specification compliance and engineering quality independently |
+| `to-tickets` | Break the specification into dependency-aware, reviewable work |
+| `tdd` | Implement changes through explicit red-green-verification gates |
+| `code-review` | Review specification compliance and engineering quality with traceable diff evidence |
+| `workflow-router` | Discover the smallest useful skill sequence from skill metadata |
 
 These are an initial baseline, not a mandate to use every skill on every task. Add specialized skills when repeated work demonstrates a need.
 
@@ -43,6 +44,8 @@ Agent Forge separates four concerns:
 4. **Platform integrations** provide authenticated operations such as reading code, creating issues, or opening pull requests / merge requests.
 
 A skill does not grant access to a tool, credential, repository, or local filesystem. Those capabilities must be explicitly provided by the runtime and authorized by the user or organization.
+
+Workflow requirements in Markdown are policy contracts, not technical enforcement. Evaluations measure whether agents follow them; runtime adapters may add environment-specific enforcement where supported. See [Skill Authoring](docs/skill-authoring.md).
 
 ### Supported environments
 
@@ -75,8 +78,8 @@ Model agreement is not ground truth. Agreement or disagreement between models is
 
 ```text
 agent-forge/
-├── skills/                 # Portable SKILL.md workflows
-├── docs/                   # Architecture, authoring, adapters, roadmap
+├── skills/                 # Portable SKILL.md workflow contracts
+├── docs/                   # Architecture, authoring, alignment, adapters, roadmap
 ├── references/             # Shared standards and templates
 ├── evaluations/            # Skill test cases and regression guidance
 ├── adapters/               # Runtime and platform integration guidance
@@ -87,7 +90,7 @@ agent-forge/
 └── README.md
 ```
 
-Project-specific glossaries, ADRs, contracts, and code documentation should not be copied here. Skills should point agents to the owning repository's authoritative sources.
+Project-specific glossaries, ADRs, contracts, and code documentation should not be copied here. Skills should point to the owning repository's authoritative sources. Ephemeral alignment records live in the local `.agent-forge/state/alignment/` directory and are gitignored.
 
 ## Using a skill
 
@@ -97,13 +100,14 @@ For local experimentation, copy or link the required skill folder into a runtime
 
 See:
 - [Skill authoring guide](docs/skill-authoring.md)
+- [Alignment record contract](docs/alignment-record.md)
 - [Architecture](docs/architecture.md)
 - [Runtime and platform adapters](adapters/README.md)
 - [Evaluation approach](evaluations/README.md)
 
 ## Development status
 
-**Status: foundation / initial MVP.** The repository is being bootstrapped. Skill content and compatibility must be validated against real Synanton engineering tasks before being treated as production-ready.
+**Status: foundation / initial MVP.** Skill content and compatibility must be validated against real Synanton engineering tasks before being treated as production-ready.
 
 Planned milestones:
 1. Establish portable skill conventions and repository validation.
