@@ -29,14 +29,13 @@ def workflow_warnings(frontmatter, relative_path):
         )
         return
 
-    header = lines[workflow_index]
-    if not re.fullmatch(r"workflow:\\s*", header):
+    if not re.fullmatch(r"workflow:\s*", lines[workflow_index]):
         ERRORS.append(f"{relative_path}: workflow must be a YAML mapping")
         return
 
     block = []
     for line in lines[workflow_index + 1:]:
-        if line.strip() and not line.startswith((" ", "\\t", "#")):
+        if line.strip() and not line.startswith((" ", "\t", "#")):
             break
         block.append(line)
 
@@ -51,31 +50,32 @@ def workflow_warnings(frontmatter, relative_path):
         if key not in WORKFLOW_KEYS:
             WARNINGS.append(f"{relative_path}: unknown workflow key '{key}'")
             continue
+
         if key in LIST_KEYS:
             if tail:
                 ERRORS.append(
-                    f"{relative_path}: workflow.{key} must be a YAML list, not an inline/scalar value"
+                    f"{relative_path}: workflow.{key} must be a YAML block list"
                 )
                 continue
             items = []
             j = i + 1
             while j < len(block):
                 candidate = block[j]
-                if candidate.strip() and not candidate.startswith((" ", "\\t", "#")):
+                if candidate.strip() and not candidate.startswith((" ", "\t", "#")):
                     break
                 if re.match(r"^  [a-zA-Z0-9_-]+:", candidate):
                     break
                 if not candidate.strip() or candidate.lstrip().startswith("#"):
                     j += 1
                     continue
-                item = re.match(r"^    -\\s+(.+?)\\s*(?:#.*)?$", candidate)
+                item = re.match(r"^    -\s+(.+?)\s*(?:#.*)?$", candidate)
                 if not item:
                     ERRORS.append(
                         f"{relative_path}: malformed workflow.{key} list item: {candidate.strip()}"
                     )
                 else:
                     value = item.group(1).strip()
-                    if value.startswith(("\\\"", "'")) and value[-1:] == value[:1]:
+                    if value.startswith(('"', "'")) and value[-1:] == value[:1]:
                         value = value[1:-1]
                     if not value or value.startswith(("[", "{")):
                         ERRORS.append(
@@ -85,53 +85,61 @@ def workflow_warnings(frontmatter, relative_path):
                         items.append(value)
                 j += 1
             values[key] = items
+
         elif key == "preconditions":
             if tail:
                 ERRORS.append(
                     f"{relative_path}: workflow.preconditions must be a YAML mapping"
                 )
                 continue
-            subkeys = set()
             j = i + 1
             while j < len(block):
                 candidate = block[j]
-                if candidate.strip() and not candidate.startswith((" ", "\\t", "#")):
+                if candidate.strip() and not candidate.startswith((" ", "\t", "#")):
                     break
                 if re.match(r"^  [a-zA-Z0-9_-]+:", candidate):
                     break
                 sub = re.match(r"^    ([a-zA-Z0-9_-]+):(.*)$", candidate)
                 if sub:
                     subkey, subtail = sub.group(1), sub.group(2).strip()
-                    subkeys.add(subkey)
                     if subkey == "requires":
                         if subtail:
                             ERRORS.append(
-                                f"{relative_path}: workflow.preconditions.requires must be a YAML list"
+                                f"{relative_path}: workflow.preconditions.requires must be a YAML block list"
                             )
                         else:
                             k = j + 1
                             while k < len(block):
                                 entry = block[k]
-                                if entry.strip() and not entry.startswith((" ", "\\t", "#")):
+                                if entry.strip() and not entry.startswith((" ", "\t", "#")):
                                     break
                                 if re.match(r"^    [a-zA-Z0-9_-]+:", entry):
                                     break
-                                if entry.strip() and not entry.lstrip().startswith("#") and not re.match(r"^      -\\s+\\S", entry):
-                                    ERRORS.append(
-                                        f"{relative_path}: malformed workflow.preconditions.requires entry"
-                                    )
+                                if entry.strip() and not entry.lstrip().startswith("#"):
+                                    item = re.match(r"^      -\s+(.+?)\s*(?:#.*)?$", entry)
+                                    if not item or not item.group(1).strip():
+                                        ERRORS.append(
+                                            f"{relative_path}: malformed workflow.preconditions.requires entry"
+                                        )
                                 k += 1
-                    elif not subtail:
-                        ERRORS.append(
-                            f"{relative_path}: workflow.preconditions.{subkey} must be a scalar value"
-                        )
-                    elif subkey != "alignment":
+                    elif subkey == "alignment":
+                        if not subtail or subtail.startswith(("[", "{")):
+                            ERRORS.append(
+                                f"{relative_path}: workflow.preconditions.alignment must be a non-empty scalar string"
+                            )
+                    else:
                         WARNINGS.append(
                             f"{relative_path}: unknown workflow.preconditions key '{subkey}'"
                         )
+                        if not subtail:
+                            ERRORS.append(
+                                f"{relative_path}: workflow.preconditions.{subkey} must have a value"
+                            )
+                elif candidate.strip() and not candidate.lstrip().startswith("#"):
+                    ERRORS.append(
+                        f"{relative_path}: malformed workflow.preconditions entry: {candidate.strip()}"
+                    )
                 j += 1
-        else:
-            pass
 
     for key in sorted(WORKFLOW_KEYS - found):
         WARNINGS.append(
@@ -155,7 +163,7 @@ for skill_dir in sorted(p for p in SKILLS.iterdir() if p.is_dir()):
         continue
 
     content = skill_file.read_text(encoding="utf-8")
-    if not content.startswith("---\\n"):
+    if not content.startswith("---\n"):
         ERRORS.append(f"{skill_file.relative_to(ROOT)}: missing YAML frontmatter")
         continue
 
@@ -165,8 +173,8 @@ for skill_dir in sorted(p for p in SKILLS.iterdir() if p.is_dir()):
         continue
 
     frontmatter = parts[1]
-    name = re.search(r"(?m)^name:\\s*([a-z0-9][a-z0-9-]*)\\s*$", frontmatter)
-    description = re.search(r"(?m)^description:\\s*(\\S.*)$", frontmatter)
+    name = re.search(r"(?m)^name:\s*([a-z0-9][a-z0-9-]*)\s*$", frontmatter)
+    description = re.search(r"(?m)^description:\s*(\S.*)$", frontmatter)
     if not name:
         ERRORS.append(f"{skill_file.relative_to(ROOT)}: missing or invalid name")
     elif name.group(1) != skill_dir.name:
