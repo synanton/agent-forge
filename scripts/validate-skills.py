@@ -15,6 +15,19 @@ LIST_KEYS = {"triggers", "outputs", "failure_modes"}
 FAILURE_MODES = {"block", "request_alignment", "escalate", "record_open_question"}
 
 
+def is_string_scalar(value):
+    """Reject YAML values that resolve to non-string scalar or collection types."""
+    if value.startswith(('"', "'")):
+        return len(value) >= 2 and value[-1:] == value[:1]
+    if value.lower() in {"null", "true", "false", "~"}:
+        return False
+    if re.fullmatch(r"[-+]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][-+]?\\d+)?", value):
+        return False
+    if value.startswith(("[", "{", "&", "*", "!", "|", ">")) or ": " in value:
+        return False
+    return bool(value)
+
+
 def workflow_warnings(frontmatter, relative_path):
     """Warn on optional/unknown metadata; reject malformed recognized values."""
     lines = frontmatter.splitlines()
@@ -77,9 +90,9 @@ def workflow_warnings(frontmatter, relative_path):
                     value = item.group(1).strip()
                     if value.startswith(('"', "'")) and value[-1:] == value[:1]:
                         value = value[1:-1]
-                    if not value or value.startswith(("[", "{")):
+                    if not is_string_scalar(value):
                         ERRORS.append(
-                            f"{relative_path}: workflow.{key} entries must be non-empty scalar strings"
+                            f"{relative_path}: workflow.{key} entries must be string scalars"
                         )
                     else:
                         items.append(value)
@@ -119,16 +132,17 @@ def workflow_warnings(frontmatter, relative_path):
                                     break
                                 if entry.strip() and not entry.lstrip().startswith("#"):
                                     item = re.match(r"^      -\s+(.+?)\s*(?:#.*)?$", entry)
-                                    if not item or not item.group(1).strip():
+                                    if not item or not is_string_scalar(item.group(1).strip().strip('"').strip("'")):
                                         ERRORS.append(
-                                            f"{relative_path}: malformed workflow.preconditions.requires entry"
+                                            f"{relative_path}: workflow.preconditions.requires entries must be string scalars"
                                         )
                                 k += 1
                             j = k - 1
                     elif subkey == "alignment":
-                        if not subtail or subtail.startswith(("[", "{")):
+                        alignment_value = subtail.strip('"').strip("'")
+                        if not is_string_scalar(alignment_value):
                             ERRORS.append(
-                                f"{relative_path}: workflow.preconditions.alignment must be a non-empty scalar string"
+                                f"{relative_path}: workflow.preconditions.alignment must be a string scalar"
                             )
                     else:
                         WARNINGS.append(
