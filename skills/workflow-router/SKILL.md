@@ -28,19 +28,17 @@ Route a task to the smallest useful set of Agent Forge skills. This is a discove
 2. Derive candidate skills from each skill's `workflow.triggers` and `workflow.preconditions` metadata. Treat the skill file as the source of truth; do not maintain a separate hardcoded trigger table or duplicate skill procedures here.
 3. Compare metadata with the user's task, current artifacts, repository state, and completed work.
 4. Compose the smallest sequence whose preconditions can be satisfied by the current state or by outputs of an earlier selected skill. Prefer one skill over a chain when one is sufficient.
-5. If metadata is absent or incomplete, do not invent a trigger. Mark routing confidence as limited and identify the metadata gap; inspect the skill's description/body only as a transparent fallback, never as a hidden second rule set.
+5. If metadata is absent or incomplete, do not infer triggers from the skill body or invent a trigger. Mark routing confidence as limited, identify the metadata gap, and ask for human direction when the gap prevents a defensible recommendation.
 6. State the rationale, required inputs, expected outputs, dependencies, and stop condition for each recommended step.
 7. If no skill adds value, say **No Agent Forge workflow is needed** and explain briefly.
 
 ## Stop conditions and examples
 
-- A documentation typo or a small wording correction may need no workflow or one focused skill.
-- A single-file bug with a known reproduction and an available failing test may need `tdd`, not grilling, domain modeling, and specification by default.
-- A revert should follow the repository's revert procedure; do not route it through a new feature workflow unless the revert itself raises unresolved decisions.
-- An already approved specification may proceed to `to-tickets` or `tdd`, depending on the user's requested next step.
-- A newly inherited or unfamiliar repository may need `engineering-setup` before task-specific work.
+- A documentation typo, formatting-only correction, or straightforward revert with no new decision generally needs no Agent Forge workflow; follow the repository-native procedure.
+- If one skill's metadata fully matches the task and its preconditions are already satisfied, recommend that single skill and stop. Do not append a generic end-to-end chain.
+- Stop when the requested outcome is achieved; do not recommend downstream skills merely because they commonly follow another skill.
 
-These are examples of stopping behavior, not a separate routing decision tree. Use the actual skill metadata and task evidence.
+These are stopping examples, not a separate routing decision tree. All positive skill selection must come from the actual workflow metadata and current task evidence.
 
 ## Alignment awareness
 
