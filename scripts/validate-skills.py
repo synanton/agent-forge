@@ -21,7 +21,7 @@ def is_string_scalar(value):
         return len(value) >= 2 and value[-1:] == value[:1]
     if value.lower() in {"null", "true", "false", "~"}:
         return False
-    if re.fullmatch(r"[-+]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)(?:[eE][-+]?\\d+)?", value):
+    if re.fullmatch(r"[-+]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][-+]?\\d+)?", value):
         return False
     if value.startswith(("[", "{", "&", "*", "!", "|", ">")) or ": " in value:
         return False
