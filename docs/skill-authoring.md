@@ -43,7 +43,7 @@ Recognized `workflow` keys are:
 - `outputs`: artifacts or state produced.
 - `failure_modes`: values from the closed vocabulary `block`, `request_alignment`, `escalate`, and `record_open_question`.
 
-Unknown keys, missing recommended keys, and unrecognized failure-mode values are warnings. They must not make legacy skills fail structural validation. Keep trigger/precondition descriptions specific enough for a router to interpret; do not create a second hardcoded routing table.
+Unknown workflow keys and absent optional metadata are warnings. Malformed recognized values (including wrong types or a `failure_modes` entry outside the closed vocabulary) are errors. Legacy skills without `workflow:` remain valid. Keep trigger/precondition descriptions specific enough for a router to interpret; do not create a second hardcoded routing table.
 
 ## Skill as a workflow contract
 
