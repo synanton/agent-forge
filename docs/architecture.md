@@ -49,13 +49,13 @@ The following boundaries are architectural guidance and must be checked against 
 
 | Component | Primary ownership |
 |---|---|
-| Ontony | Ontology, domain meaning, feedback qualification |
-| GraphLab | Knowledge graph and retrieval |
+| Ontony | Ontology, domain meaning, feedback qualification; during its current research phase, also corpus/task experiment manifests, teacher-generated and reviewed datasets, model training and artifact metadata, inference/evaluation harnesses, evidence-bearing extraction output contracts, and optional export adapters (Ontony ADR-001) |
+| GraphLab | Knowledge graph, retrieval, ontology projections, graph lifecycle, UI, and evaluation; canonical documents/chunks, dataset assembly, and run orchestration at the shared evidence boundary where its contracts specify |
 | Platform | Integration, orchestration, security boundaries |
-| GPU Runtime | Model serving |
-| Model Lab | Dataset building, evaluation, training, model delivery |
+| GPU Runtime | Model serving and runtime infrastructure (not dataset building, training, or governance) |
+| Model Lab | Dataset building, evaluation, training, model delivery where established by its own project documentation; not assumed owner for Ontony's current research phase, where Ontony ADR-001 assigns those responsibilities to Ontony |
 
-A cross-boundary change must identify affected owners, contracts, and repositories. Do not silently move responsibility between components.
+Current project ADRs and contracts are authoritative and take precedence over this starting map. A cross-boundary change must identify affected owners, contracts, and repositories. Do not silently move responsibility between components.
 
 ## Evidence and model agreement
 

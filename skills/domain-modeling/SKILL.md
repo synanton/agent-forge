@@ -28,7 +28,7 @@ Make domain changes explicit, coherent, and consistent across language, rules, d
 Before modeling a non-trivial or materially ambiguous change:
 
 1. Locate the current task's alignment record under `.agent-forge/state/alignment/`.
-2. Recompute the canonical scope hash from the current scope using [the alignment record contract](../../docs/alignment-record.md).
+2. Recompute the canonical scope hash from the current scope using [the alignment record contract](../../docs/alignment-record.md). When available, `scripts/validate-alignment-record.py <record-path> --scope <current-scope>` can independently check structure, hash, and scope consistency.
 3. Reuse the record only if it is complete, hash-matched, current, and contains credible grilling-derived evidence.
 4. If the record is missing, untrusted, invalidated, stale in context, or mismatched, stop domain decisions and request `engineering-grilling`.
 5. Carry every open question forward. Do not resolve it by inference. If it affects domain meaning, invariants, contracts, security, or scope, block the affected decision and escalate to the domain owner.
