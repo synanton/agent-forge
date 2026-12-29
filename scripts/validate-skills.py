@@ -122,6 +122,7 @@ def workflow_warnings(frontmatter, relative_path):
                                             f"{relative_path}: malformed workflow.preconditions.requires entry"
                                         )
                                 k += 1
+                            j = k - 1
                     elif subkey == "alignment":
                         if not subtail or subtail.startswith(("[", "{")):
                             ERRORS.append(
