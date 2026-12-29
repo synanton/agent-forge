@@ -44,13 +44,14 @@ A record's `source` field is provenance, not proof. These are workflow trust rul
 3. Define in-scope behavior and explicit non-goals.
 4. Describe current and proposed behavior, including important edge cases and failure states.
 5. Specify data/API/event changes, compatibility, migration, permissions, and security implications as applicable.
-6. Define observability and operational requirements.
-7. Define accepted decisions separately from proposals, assumptions, and open questions.
-8. Identify new or changed domain terms, invariants, contracts, and architectural decisions discovered during specification.
-9. Prepare documentation proposals as a by-product of reasoning (see below).
-10. Define acceptance criteria that are observable and testable.
-11. Identify risks, dependencies, open decisions, and rollback considerations.
-12. Review the specification against the original request and domain/architecture constraints.
+6. When the specification includes generated reports, manifests, or other digest-bearing artifacts, state whether their paths or SHA-256 digests are pinned in configs, manifests, docs, tests, or artifact metadata (for example, use the read-only `scripts/find-artifact-pins.py` helper when available), and specify explicit pin/version handling and approval requirements. Do not assume regeneration is harmless or silently update/rewrite pins or historical artifacts; if this was not resolved during alignment, request `engineering-grilling`.
+7. Define observability and operational requirements.
+8. Define accepted decisions separately from proposals, assumptions, and open questions.
+9. Identify new or changed domain terms, invariants, contracts, and architectural decisions discovered during specification.
+10. Prepare documentation proposals as a by-product of reasoning (see below).
+11. Define acceptance criteria that are observable and testable.
+12. Identify risks, dependencies, open decisions, and rollback considerations.
+13. Review the specification against the original request and domain/architecture constraints.
 
 ## Documentation as a by-product of reasoning
 
@@ -69,6 +70,7 @@ A structured specification with context, goals, non-goals, proposed behavior, co
 - Alignment record path, hash, and validation result, or the reason alignment was not required.
 - Accepted decisions, proposed decisions, and assumptions as separate categories.
 - Documentation created/updated after approval and proposals still awaiting approval.
+- Pinned-artifact coupling and explicit pin/version handling plan when generated/digest-bearing artifacts are in scope.
 - Questions that block implementation readiness and questions that can be carried forward.
 
 ## Safety
