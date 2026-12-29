@@ -26,23 +26,23 @@ Find material defects before merge. Review intended behavior and implementation 
 ### Gate 1 — Inspect the actual change
 - Read the complete diff, not only the PR/MR description or summary.
 - Inspect relevant surrounding code, callers, consumers, data contracts, and tests.
-- If the complete diff cannot be accessed, state the limitation and do not claim a complete review or clean approval.
+- If the complete diff cannot be accessed, state the limitation and do not claim a complete review or clean approval. Failure behavior: block a clean review conclusion and escalate for access or an explicitly approved scope limitation.
 
 ### Gate 2 — Produce traceable evidence
-- Every finding must cite the changed file path and a line range from the actual diff (or the precise diff hunk when line numbering is unavailable).
+- Every finding must cite the changed file path and an exact line range from the actual diff. Do not substitute a vague hunk description; if line ranges cannot be obtained, mark traceability incomplete and do not claim a clean review.
 - Explain the scenario, impact, and concrete remedy.
 - Keep confirmed defects separate from questions, hypotheses, and suggestions.
 - Include a `review_evidence` list in the output: file path, inspected diff line range/hunk, and concern checked. Do not fabricate line ranges.
-- A statement that the diff was inspected, without file-specific evidence, is insufficient.
+- A statement that the diff was inspected, without file-specific evidence, is insufficient. Evidence: `review_evidence` entries with file path, start/end line, and concern checked. Failure behavior: block clean approval if evidence is missing or fabricated.
 
 ### Gate 3 — Resolve or disclose findings
 - Order actionable findings by severity.
 - State what was not checked and any environmental limitations.
 - Do not report "no findings" as "no risks"; describe the scope and residual uncertainty.
-- Do not mark the review clean while a material finding remains unresolved.
+- Any unresolved critical finding blocks a clean approval. Any unresolved material finding must be disclosed and prevents a clean review conclusion. Failure behavior: report the finding, request changes or escalate to the owner; do not mark clean.
 
 ### Gate 4 — Approval boundary
-- Do not approve, merge, or otherwise authorize integration unless explicitly requested and authorized.
+- Do not approve, merge, or otherwise authorize integration unless explicitly requested and authorized. Evidence: explicit authorization and completed review gates. Failure behavior: withhold approval/integration and escalate authorization gaps.
 - A review conclusion is not a substitute for CI, tests, security checks, or human ownership approval.
 
 ## Structured gate exceptions
