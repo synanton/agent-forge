@@ -1,6 +1,19 @@
 ---
 name: engineering-setup
 description: Use at the start of work in an unfamiliar repository or when repository conventions are unclear; inspect project guidance, architecture, commands, and delivery workflow before making changes.
+workflow:
+  triggers:
+    - "Starting work in an unfamiliar repository."
+    - "Build, test, release, or contribution conventions are unclear or may have changed."
+  preconditions:
+    alignment: "not-required for repository reconnaissance; do not make product decisions"
+    requires:
+      - "Repository access"
+  outputs:
+    - "Evidence-based repository brief with conventions, commands, owners, and unknowns"
+  failure_modes:
+    - escalate
+    - record_open_question
 ---
 
 # Engineering setup

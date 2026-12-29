@@ -1,0 +1,2 @@
+# Ephemeral Agent Forge coordination state; do not commit alignment records.
+.agent-forge/state/alignment/

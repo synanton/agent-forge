@@ -1,6 +1,20 @@
 ---
 name: to-tickets
 description: Use when an agreed specification needs to be decomposed into independently reviewable implementation tasks; create dependency-aware work items in the project's actual tracker when authorized.
+workflow:
+  triggers:
+    - "An approved specification needs decomposition into implementation tasks."
+  preconditions:
+    alignment: "inherit from the approved specification; reconfirm if scope changes"
+    requires:
+      - "Approved specification with acceptance criteria and unresolved decisions identified"
+  outputs:
+    - "Dependency-ordered backlog with ownership, acceptance criteria, and tracker references"
+  failure_modes:
+    - block
+    - request_alignment
+    - escalate
+    - record_open_question
 ---
 
 # To tickets
