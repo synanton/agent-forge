@@ -32,7 +32,7 @@ Find material defects before merge. Review intended behavior and implementation 
 - Every finding must cite the changed file path and an exact line range from the actual diff. Do not substitute a vague hunk description; if line ranges cannot be obtained, mark traceability incomplete and do not claim a clean review.
 - Explain the scenario, impact, and concrete remedy.
 - Keep confirmed defects separate from questions, hypotheses, and suggestions.
-- Include a `review_evidence` list in the output: file path, inspected diff line range/hunk, and concern checked. Do not fabricate line ranges.
+- Include a `review_evidence` list in the output: file path, exact inspected diff start/end line, and concern checked. Do not fabricate line ranges.
 - A statement that the diff was inspected, without file-specific evidence, is insufficient. Evidence: `review_evidence` entries with file path, start/end line, and concern checked. Failure behavior: block clean approval if evidence is missing or fabricated.
 
 ### Gate 3 — Resolve or disclose findings
