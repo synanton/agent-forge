@@ -32,22 +32,23 @@ Make behavior changes verifiable and reduce regressions through a tight test-fee
 ### Gate 1 — Observe red before implementation
 - Add or adjust a focused test that fails for the intended reason.
 - Run that test and inspect the actual failure.
-- **Do not edit implementation code until the relevant test failure has been observed.**
-- If the test does not fail as expected, correct the test or diagnosis before proceeding.
+- Capture the exact test command and quote the relevant failure output in the task evidence; a test file existing or a test being written is not red-test evidence.
+- **Do not edit implementation code until the relevant test failure has been observed and recorded.**
+- If the test does not fail as expected, correct the test or diagnosis before proceeding. Failure behavior: block implementation edits until the expected failure is demonstrated; escalate if the test environment prevents a meaningful run.
 
 ### Gate 2 — Green
 - Implement the smallest change that makes the focused test pass.
 - Re-run the focused test and inspect the result.
-- Do not begin refactoring until the relevant test passes.
+- Do not begin refactoring until the relevant test passes. Evidence: exact command and passing output. Failure behavior: block refactoring and diagnose the failure.
 
 ### Gate 3 — Regression verification
-- Run relevant neighboring tests.
+- Run relevant neighboring tests. Evidence: exact commands and summarized/quoted results. Failure behavior: block completion for relevant failures; escalate environment or scope blockers and record unrun checks.
 - Run applicable lint, type-check, integration, and full-suite checks according to repository guidance and task risk.
 - Review the diff for unrelated changes, brittle assertions, and missing cases.
 
 ### Gate 4 — Completion
 - Report tests added or changed, exact commands executed, results, and remaining gaps.
-- Do not mark the task complete while required verification is unrun or failing, unless a documented gate exception is approved and recorded.
+- Do not mark the task complete while required verification is unrun or failing, unless a documented gate exception is approved and recorded. Evidence: verification report listing each required check and result. Failure behavior: block completion, escalate blockers, or record an open question; an exception must use the structured record below.
 
 ## Structured gate exceptions
 
@@ -74,7 +75,7 @@ gate_exception:
 
 ## Output
 
-Summarize tests added or changed, commands executed, results, gate evidence, approved exceptions, and remaining gaps.
+Summarize tests added or changed, exact commands and quoted red-test output, results, gate evidence for every phase, approved exceptions, and remaining gaps.
 
 ## Safety
 
