@@ -14,16 +14,16 @@ Store records at:
 .agent-forge/state/alignment/<scope-id>.yaml
 ```
 
-The directory is gitignored and must not be committed.
+The directory is gitignored and must not be committed. Reuse is limited to the same working copy: this storage does not provide cross-machine, cross-agent, or CI reuse. If the record is unavailable in another environment, use the committed decisions and authoritative documents as context and reconfirm alignment when required; do not imply that the ephemeral record travelled with them.
 
 Lifecycle:
 
 1. **Create:** `engineering-grilling` creates the record after structured alignment and human confirmation of recorded decisions/questions.
 2. **Reuse:** downstream skills may reuse it while `status: complete`, the canonical scope hash matches, the context is still current, and no recorded decision has been overturned.
-3. **Invalidate:** material scope changes, changed constraints, or an overturned material decision set `status: invalidated` and populate `invalidated_by`. Re-run grilling for the changed scope.
-4. **Close:** before closing the task, promote accepted decisions to authoritative project documents. Then discard the ephemeral record; do not commit it.
+3. **Invalidate:** invalidate when any canonical scope input changes: `scope.scope_id`, `scope.title`, any entry in `scope.in_scope`, any entry in `scope.out_of_scope`, or any entry in `scope.key_constraints`. A changed canonical hash is an observable mismatch and the record must not be reused. Also invalidate when a recorded material decision is explicitly overturned, even if the scope fields are unchanged. Set `status: invalidated` and populate `invalidated_by`; re-run grilling for the changed scope or decision.
+4. **Close:** before closing the task, confirm accepted decisions have been promoted to the owning repository's glossary, ADR, contract, or specification. Then discard the ephemeral record; do not commit it. The record itself is not project history.
 
-A record's timestamp is a freshness signal, not a fixed TTL. Reconfirm when the elapsed time or changed repository/product context makes the decisions potentially stale.
+A record's timestamp is a freshness signal, not a fixed TTL. Reconfirm when elapsed time or changed repository/product context makes the decisions potentially stale; this is a judgment call, not a deterministic age threshold.
 
 ## Schema
 
