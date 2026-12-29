@@ -1,2 +1,123 @@
-# agent-forge
-shared, versioned ecosystem of engineering skills, agent workflows, integrations and evaluations for Synanton projects.
+# Synanton Agent Forge
+
+**Portable engineering skills, workflows, integrations, and evaluations for AI agents working across Synanton projects.**
+
+Agent Forge is the shared engineering capability layer for Synanton. It gives humans and AI agents a consistent way to understand a codebase, reason about architecture, plan changes, implement them safely, review evidence, and improve the workflows over time.
+
+The project is designed to work across agent runtimes—including OpenCode, DeepSeek Harness, ChatGPT, and GitHub Copilot—and repository platforms including GitHub and GitLab. The core is runtime- and hosting-platform-independent; adapters provide environment-specific discovery and tool access.
+
+> **Principle:** one portable source of engineering practice, many runtimes and repositories.
+
+## What Agent Forge contains
+
+- **Skills:** focused, composable `SKILL.md` workflows with explicit triggers, inputs, steps, outputs, and safety boundaries.
+- **Synanton engineering context:** shared architecture principles, ownership boundaries, terminology guidance, and engineering standards.
+- **Adapters:** installation and tool-integration guidance for supported agent runtimes and repository platforms.
+- **Evaluations:** repeatable cases that test whether a skill improves the quality of engineering outcomes.
+- **Distribution:** versioned releases and repository-level installation so projects can adopt skills deliberately.
+
+## Initial scope
+
+The first milestone establishes a small, useful core:
+
+| Skill | Purpose |
+|---|---|
+| `engineering-setup` | Inspect a repository and identify its conventions before changing it |
+| `engineering-grilling` | Surface ambiguity, assumptions, risks, and unanswered questions |
+| `domain-modeling` | Clarify domain concepts, terminology, invariants, and decisions |
+| `synanton-architecture` | Apply Synanton ownership boundaries to cross-project changes |
+| `to-spec` | Turn an agreed problem into a testable implementation specification |
+| `to-tickets` | Break a specification into dependency-aware, reviewable work |
+| `tdd` | Implement changes through focused failing and passing tests |
+| `code-review` | Review specification compliance and engineering quality independently |
+
+These are an initial baseline, not a mandate to use every skill on every task. Add specialized skills when repeated work demonstrates a need.
+
+## Architecture
+
+Agent Forge separates four concerns:
+
+1. **Portable skills** describe workflows and decision rules.
+2. **Project context** describes the actual product domain, code, contracts, ADRs, and local conventions. It remains in the owning project repository.
+3. **Runtime adapters** explain how a harness discovers skills and invokes its available tools.
+4. **Platform integrations** provide authenticated operations such as reading code, creating issues, or opening pull requests / merge requests.
+
+A skill does not grant access to a tool, credential, repository, or local filesystem. Those capabilities must be explicitly provided by the runtime and authorized by the user or organization.
+
+### Supported environments
+
+| Environment | Intended integration |
+|---|---|
+| OpenCode | Native skill discovery; repository-local installation |
+| DeepSeek Harness | Validate skill loading and runtime behavior; investigate native plugins separately |
+| ChatGPT | Use supported Skills experiences and connected integrations where available |
+| GitHub Copilot | Repository agent skills and GitHub-native workflows |
+| GitHub | Source hosting, pull requests, Actions, releases |
+| GitLab | Issues, merge requests, pipelines, and `glab` workflows |
+
+Compatibility is validated incrementally. A row in this table is a target, not a claim that every feature is already implemented. ChatGPT Skills availability depends on the user's plan, workspace, and product surface.
+
+## Synanton project boundaries
+
+Agent Forge teaches agents to respect component ownership; it does not redefine it.
+
+- **Ontony** owns ontology, domain meaning, and feedback qualification.
+- **GraphLab** owns knowledge-graph and retrieval capabilities.
+- **Platform** owns integration, orchestration, and security boundaries.
+- **GPU Runtime** owns model serving.
+- **Model Lab** owns dataset building, evaluation, training, and model delivery.
+
+When a task crosses these boundaries, the agent should identify affected owners, contracts, and repositories before proposing implementation. The relevant project repository remains the source of truth for its implementation and decisions.
+
+Model agreement is not ground truth. Agreement or disagreement between models is a signal to investigate; claims still require evidence, provenance, and applicable domain or contract validation.
+
+## Repository layout
+
+```text
+agent-forge/
+├── skills/                 # Portable SKILL.md workflows
+├── docs/                   # Architecture, authoring, adapters, roadmap
+├── references/             # Shared standards and templates
+├── evaluations/            # Skill test cases and regression guidance
+├── adapters/               # Runtime and platform integration guidance
+├── scripts/                # Validation and distribution tooling
+├── .github/workflows/      # CI for this repository
+├── CONTRIBUTING.md
+├── LICENSE
+└── README.md
+```
+
+Project-specific glossaries, ADRs, contracts, and code documentation should not be copied here. Skills should point agents to the owning repository's authoritative sources.
+
+## Using a skill
+
+A skill is a folder containing a `SKILL.md` file. Runtime-specific installation may differ; keep the skill body portable and place environment-specific instructions in `adapters/`.
+
+For local experimentation, copy or link the required skill folder into a runtime-supported skills directory. OpenCode supports repository-level skill discovery through `.agents/skills/` and `.opencode/skills/`. Follow the current documentation for each runtime.
+
+See:
+- [Skill authoring guide](docs/skill-authoring.md)
+- [Architecture](docs/architecture.md)
+- [Runtime and platform adapters](adapters/README.md)
+- [Evaluation approach](evaluations/README.md)
+
+## Development status
+
+**Status: foundation / initial MVP.** The repository is being bootstrapped. Skill content and compatibility must be validated against real Synanton engineering tasks before being treated as production-ready.
+
+Planned milestones:
+1. Establish portable skill conventions and repository validation.
+2. Pilot the core workflow on Ontony.
+3. Add GitLab and GitHub workflow adapters.
+4. Validate OpenCode, DeepSeek Harness, ChatGPT, and GitHub Copilot integrations.
+5. Add regression evaluations and versioned distribution.
+
+See the [roadmap](docs/roadmap.md).
+
+## Contributing
+
+Start with [CONTRIBUTING.md](CONTRIBUTING.md). Changes to a skill should explain the problem it solves, its trigger conditions, expected behavior, safety constraints, and how the change is evaluated.
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).
