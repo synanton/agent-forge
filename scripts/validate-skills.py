@@ -113,6 +113,8 @@ def workflow_warnings(frontmatter, relative_path):
                                 entry = block[k]
                                 if entry.strip() and not entry.startswith((" ", "\t", "#")):
                                     break
+                                if re.match(r"^  [a-zA-Z0-9_-]+:", entry):
+                                    break
                                 if re.match(r"^    [a-zA-Z0-9_-]+:", entry):
                                     break
                                 if entry.strip() and not entry.lstrip().startswith("#"):
