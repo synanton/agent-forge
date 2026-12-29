@@ -50,7 +50,7 @@ Require an alignment record for non-trivial work that changes domain meaning, co
 - This skill is the designated workflow writer for alignment records. Downstream skills must not create or self-certify one.
 - `source: engineering-grilling` is provenance, not proof. Include grilling-derived evidence and meaningful decisions or open questions for a non-trivial scope.
 - A downstream skill treats a missing, incomplete, stale, hash-mismatched, or unsupported record as untrusted and requests reconfirmation through this skill.
-- Reuse a complete record only while the canonical scope hash still matches and no recorded decision has been overturned.
+- Reuse a complete record only while the canonical scope hash still matches and no recorded decision has been overturned. Because the record is gitignored, reuse is limited to the same working copy; do not imply cross-machine, cross-agent, or CI persistence.
 - On material scope change or an overturned decision, mark the record invalidated and re-align.
 - When the scope closes, discard the ephemeral record. Promote accepted decisions into the owning repository's glossary, ADR, contract, or specification first.
 - This is a workflow trust convention. A Markdown skill cannot enforce who wrote a file, prevent fabrication, or provide cryptographic integrity.
