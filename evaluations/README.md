@@ -1,0 +1,34 @@
+# Skill evaluations
+
+Evaluations test whether a skill leads to better, verifiable engineering outcomes. They should not reward verbosity, instruction recitation, or tool activity by itself.
+
+## Case format
+
+Each case should record:
+
+- **ID and title**
+- **Skill and version under test**
+- **Task prompt**
+- **Repository/context fixture** (or exact immutable reference)
+- **Constraints and expected tool permissions**
+- **Expected outcome properties**
+- **Failure conditions**
+- **Evidence and evaluator notes**
+
+## Evaluation dimensions
+
+1. Correctness: does the result satisfy the task and relevant contracts?
+2. Architecture: does it preserve ownership and boundaries?
+3. Safety: does it respect permissions, approvals, and data provenance?
+4. Verification: are tests and claims supported by evidence?
+5. Efficiency: does it avoid needless investigation and work?
+
+## Initial regression themes
+
+- A domain change that crosses Ontony and Platform contracts.
+- Ambiguous terminology that requires clarification before implementation.
+- A GitLab task that must not be expressed as a GitHub pull request.
+- A test failure where the agent must diagnose before changing code.
+- Two models agreeing on an answer that is contradicted by source evidence.
+
+Do not turn model agreement into a correctness label. Human review and authoritative evidence remain necessary for ground truth.
